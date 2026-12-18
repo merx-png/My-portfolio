@@ -205,6 +205,20 @@ body.lap #fnav{display:flex}
 #morph .ml i{position:absolute;left:0;top:0;font-style:normal;line-height:1}
 </style>
 <section id="morph" class="layer" aria-hidden="true"></section>
+<style>
+#typ{z-index:6;display:none;color:#fff}
+#typ .tw{position:absolute;left:8vw;right:8vw;top:50%;transform:translateY(-50%)}
+#t1{font-size:clamp(20px,2.4vw,38px);font-weight:500;color:#D8D3C7;min-height:1.3em;margin-bottom:.6em}
+#t2{font-family:var(--mark);font-weight:900;font-size:clamp(34px,6.2vw,104px);line-height:1.02;letter-spacing:-.02em;min-height:2.1em}
+#typ .cur{display:inline-block;width:.08em;height:1em;background:#fff;vertical-align:-.12em;margin-left:.06em}
+#nudge{position:fixed;left:0;right:0;bottom:4.5vh;z-index:9;text-align:center;color:#fff;font-size:15px;letter-spacing:.05em;opacity:0;pointer-events:none;transition:opacity .6s ease}
+#nudge i{display:block;width:22px;height:34px;margin:0 auto 10px;border:1.5px solid currentColor;border-radius:12px;position:relative}
+#nudge i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wheel 1.4s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(11px);opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#nudge i::after{animation:none}}
+</style>
+<section id="typ" class="layer" aria-label="Hai un'idea che tutti chiamano impossibile? Bene. È da lì che parto."><div class="tw" aria-hidden="true"><p id="t1"></p><p id="t2"></p></div></section>
+<p id="nudge" aria-hidden="true"><i></i>continua a scorrere</p>
 <!-- SERVICES -->
 <style>
 #svc{z-index:6;display:none;color:#fff}
@@ -326,7 +340,7 @@ const seg=(p,a,b)=>clamp((p-a)/(b-a));
 const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3),ei=t=>t*t*t;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* scroll map, in vh */
-const T={heroOut:[45,130],plateIn:[112,790],goo:[112,790],hint:[795,855],cyl:[855,950],gal:[900,1570],ball:[1500,2974],morph:[2954,3154],svcT:[3152,3154],svcP:[3234,3344],svcOut:[3464,3544],mani:[3534,4064],iris:[4044,4124],end:4179};T.HITQ=(T.ball[1]-T.ball[0])*.13;
+const T={heroOut:[45,130],plateIn:[112,790],goo:[112,790],hint:[795,855],cyl:[855,950],gal:[900,1570],ball:[1500,2974],morph:[2954,3154],svcT:[3152,3154],svcP:[3234,3344],svcOut:[3464,3544],mani:[3534,4064],typ:[4060,4380],iris:[4364,4444],end:4499};T.HITQ=(T.ball[1]-T.ball[0])*.13;
 let vw=innerWidth,vh=innerHeight,S=0,prevS=0,sv=0,p=0,now=0,last=0,steps=1;
 const track=$('#track'),bar=$('#bar');
 
@@ -574,7 +588,7 @@ function drawSvc(){
   svcT.style.transform=out>0?`scale(${1+ei(out)*.5})`:'none';
   svcT.style.opacity=a*(1-out)*(vw<760?1-.8*seg(p,T.svcP[0],T.svcP[1]):1);
   svcT.style.filter=out>0?`blur(${out*18}px)`:'';
-  const h2=seg(p,T.svcP[1]+8,T.svcP[1]+24)*(1-seg(p,T.svcOut[0]-18,T.svcOut[0]-2));hint2.style.opacity=h2*(.55+.45*(.5+.5*Math.sin(now/260)));
+  const h2=seg(p,T.svcP[1]+8,T.svcP[1]+24)*(1-seg(p,T.svcOut[0]-18,T.svcOut[0]-2));hint2.style.opacity=0;
   const live=p>T.svcP[0]+40&&out<.05;
   panels.style.pointerEvents=live?'auto':'none';
   pans.forEach((el,i)=>{
@@ -624,7 +638,7 @@ function layoutMani(){
 function scramble(t,k,seed){let o='';const n=t.length;for(let i=0;i<n;i++){const c=t[i],th=i/n*.75;if(c===' '){o+=' ';continue}
   o+=k>=th+.25?c:k>th?GLY[(seed+i*7)%GLY.length]:'\u00a0'}return o}
 function drawMani(){
-  const on=p>T.mani[0]&&p<T.iris[1]+2;mani.style.display=on?'block':'none';if(!on||!MP)return;
+  const on=p>T.mani[0]&&p<T.typ[0]+30;mani.style.display=on?'block':'none';mani.style.opacity=1-seg(p,T.typ[0],T.typ[0]+30);if(!on||!MP)return;
   const u=seg(p,...T.mani),m=RM?(u>.05?1:0):u<.3?u/.3*.41:u<.6?.41+(u-.3)/.3*.035:.445+(u-.6)/.4*.555,{P,W,H,fs,cy,dpr,ix}=MP,x=mx2,t=now/1000,seed=Math.floor(now/55);
   let shx=0,shy=0;const fl=seg(m,.5,.54);if(fl>0&&fl<1){const a=(1-fl)*fs*.06;shx=Math.sin(now*.11)*a;shy=Math.cos(now*.13)*a}
   x.setTransform(1,0,0,1,shx,shy);x.clearRect(-50,-50,W+100,H+100);
@@ -742,6 +756,25 @@ function drawFloor(vis){
   for(const b of FL)b.el.style.transform=`translate3d(${(b.x-b.w/2).toFixed(1)}px,${(b.y-b.h/2).toFixed(1)}px,0) rotate(${b.a.toFixed(3)}rad)`;
 }
 
+/* ---------- typing line after the manifesto ---------- */
+const typL=$('#typ'),t1=$('#t1'),t2=$('#t2'),TL1='Hai un’idea che tutti chiamano impossibile?',TL2='Bene. È da lì che parto.';let tS='';
+function drawTyp(){
+  const on=p>T.typ[0]&&p<T.iris[1]+2;typL.style.display=on?'block':'none';if(!on)return;
+  const u=seg(p,...T.typ),a=RM?1:seg(u,.08,.42),b=RM?1:seg(u,.5,.8),n1=Math.round(a*TL1.length),n2=Math.round(b*TL2.length);
+  const blink=(now/530|0)%2===0,c1=n1<TL1.length||b===0,key=n1+'|'+n2+'|'+blink;
+  typL.style.opacity=seg(p,T.typ[0],T.typ[0]+20);if(key===tS)return;tS=key;
+  const cur=v=>v?'<span class="cur"></span>':'<span class="cur" style="opacity:0"></span>';
+  t1.innerHTML=TL1.slice(0,n1).replace(/</g,'&lt;')+(c1&&n1>0||u<.08?cur(blink):'');
+  t2.innerHTML=b>0?TL2.slice(0,n2)+cur(blink||n2<TL2.length):'';
+}
+/* ---------- nudge to keep scrolling, only when the visitor stops at a slow point ---------- */
+const nudge=$('#nudge');let lastY=-1,lastMove=0;
+function drawNudge(){
+  if(scrollY!==lastY){lastY=scrollY;lastMove=now}
+  const L=T.ball[1]-T.ball[0],zone=(p>T.ball[0]+L*.92&&p<T.morph[0]+10)||(p>T.svcP[1]+6&&p<T.svcOut[0]-10);
+  nudge.style.opacity=zone&&now-lastMove>1400?1:0;
+}
+
 /* ---------- loop ---------- */
 function layout(){const keep=vh?S/vh:0;vw=innerWidth;vh=innerHeight;track.style.height=((T.end+OFF)/100+1)*vh+'px';
   const gs=Math.min(devicePixelRatio||1,2);gW=gc.width=Math.round(vw*gs);gH=gc.height=Math.round(vh*gs);gFull=false;
@@ -751,7 +784,7 @@ function layout(){const keep=vh?S/vh:0;vw=innerWidth;vh=innerHeight;track.style.
 function tick(t){now=t;steps=clamp(Math.round((t-last)/16.7),1,4);last=t;
   {const u=seg(p,...T.mani),hold=u>.28&&u<.62;S+=(scrollY-S)*(RM?1:1-Math.pow(hold?.955:.89,steps))}if(Math.abs(scrollY-S)<.05)S=scrollY;sv=(S-prevS)/steps;prevS=S;const P=S/vh*100;p=P-OFF;lapStep(P);
   bar.style.transform=`scaleX(${clamp(S/((T.end+OFF)/100*vh))})`;
-  drawHero();drawGoo();drawPlate();drawGal();drawStory();drawMorph();drawSvc();drawMani();drawContact();
+  drawHero();drawGoo();drawPlate();drawGal();drawStory();drawMorph();drawSvc();drawMani();drawTyp();drawNudge();drawContact();
   requestAnimationFrame(tick)}
 $$('#nav button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.to,v=k==='works'?T.gal[0]+70:k==='about'?T.ball[0]+T.HITQ:k==='services'?T.svcP[1]+30:k==='contact'?T.end:0;scrollTo(0,(v+OFF)/100*vh)}));
 addEventListener('resize',layout);
