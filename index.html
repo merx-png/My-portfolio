@@ -158,11 +158,11 @@ body.lap #fnav{display:flex}
 <!-- BALL + HOW I WORK -->
 <style>
 #story{z-index:3;display:none;color:#fff}
-#world{position:absolute;left:0;right:0;top:0;height:820vh;will-change:transform}
+#world{position:absolute;left:0;right:0;top:0;height:1020vh;will-change:transform}
 #story canvas{position:absolute;inset:0;width:100%;height:100%}
 .say{position:absolute;width:min(40vw,600px);opacity:.13;filter:blur(5px);transition:opacity .7s ease,filter .7s ease}
-.say h3{font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:.04em;margin-bottom:18px;color:#D8D3C7}
-.say p{font-size:clamp(19px,2.2vw,35px);line-height:1.22;letter-spacing:-.015em;font-weight:500}
+.say h3{font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.4vw,38px);line-height:1.12;letter-spacing:.01em;margin-bottom:16px;color:#fff}
+.say p{font-size:clamp(17px,1.55vw,25px);line-height:1.32;letter-spacing:-.01em;font-weight:500;color:#D8D3C7;max-width:34em}
 .say.lit{opacity:1;filter:none;animation:knock .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes knock{0%{transform:translateY(0)}18%{transform:translate(-3px,14px) rotate(-.6deg)}45%{transform:translate(2px,-5px) rotate(.3deg)}100%{transform:none}}
 .ag{position:absolute;width:min(23vw,270px);translate:-50% 0;text-align:center;opacity:.13;filter:blur(4px);transition:opacity .7s ease,filter .7s ease}
@@ -176,24 +176,26 @@ body.lap #fnav{display:flex}
 #agH.lit{opacity:1}
 #agP{position:absolute;left:6vw;right:6vw;text-align:center;font-family:var(--mark);font-weight:900;font-size:clamp(28px,5vw,78px);line-height:1.02;letter-spacing:-.02em;opacity:0}
 @media (max-width:760px){.ag{width:30vw}.ag span{font-size:11px}.ag svg{width:40px;height:40px;margin-bottom:6px}#ag1{width:56vw}#ag1 svg{width:60px;height:60px}}
-#say1{left:9vw;top:112vh}#say2{right:9vw;top:214vh}#say3{left:22vw;top:316vh}
-@media (max-width:760px){.say{width:80vw}.say p{font-size:19px}.say h3{margin-bottom:10px}#say1{left:6vw}#say2{right:6vw}#say3{left:10vw}}
+#say1{left:9vw;top:112vh}#say2{right:9vw;top:212vh}#say3{left:16vw;top:312vh}#say4{right:12vw;top:412vh}#say5{left:9vw;top:512vh}
+@media (max-width:760px){.say{width:80vw}.say h3{margin-bottom:10px}#say1{left:6vw}#say2{right:6vw}#say3{left:8vw}#say4{right:6vw}#say5{left:6vw}.say h3{font-size:21px}.say p{font-size:16px}}
 </style>
 <section id="story" class="layer" aria-label="Chi sono">
   <canvas></canvas>
   <div id="world">
-  <div class="say" id="say1"><h3>Dove sono più forte</h3><p>Landing page e siti che portano contatti, e gli strumenti per non perderli: gestionali, CRM, automazioni.</p></div>
-  <div class="say" id="say2"><h3>Cosa faccio</h3><p>Prendo il sito che hai già e lo rendo migliore. Poi ci collego un CRM, così vedi quanti contatti arrivano e quanti diventano clienti.</p></div>
-  <div class="say" id="say3"><h3>E le automazioni</h3><p>Il lavoro che si ripete lo faccio girare da solo: rapportini, preventivi, promemoria, report.</p></div>
-  <p id="agH" style="top:418vh">Gli agenti AI che costruisco per te</p>
-  <div class="ag" id="ag1" style="left:50vw;top:440vh"><svg viewBox="0 0 64 64"><rect x="14" y="20" width="36" height="30" rx="10"/><circle class="f" cx="26" cy="34" r="3.5"/><circle class="f" cx="38" cy="34" r="3.5"/><path d="M8 34a24 22 0 0 1 48 0"/><rect x="5" y="30" width="7" height="12" rx="3"/><rect x="52" y="30" width="7" height="12" rx="3"/><path d="M55 42c0 8-6 12-15 12h-4"/><path d="M27 43h10"/></svg><b>Segreteria AI</b><span>Risponde a chiamate e messaggi, fissa gli appuntamenti, smista le richieste.</span></div>
-  <div class="ag" id="ag2" style="left:24vw;top:545vh"><svg viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="10"/><circle class="f" cx="25" cy="34" r="3.5"/><circle class="f" cx="39" cy="34" r="3.5"/><path d="M32 18v-7"/><circle cx="32" cy="9" r="2.5"/><path d="M26 43h12"/></svg><b>Agente preventivi</b><span>Dalla richiesta prepara il preventivo e lo manda.</span></div>
-  <div class="ag" id="ag3" style="left:76vw;top:545vh"><svg viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="10"/><circle class="f" cx="25" cy="34" r="3.5"/><circle class="f" cx="39" cy="34" r="3.5"/><path d="M32 18v-7"/><circle cx="32" cy="9" r="2.5"/><path d="M26 43h12"/></svg><b>Agente CRM</b><span>Salva ogni contatto e ne segue lo stato.</span></div>
-  <div class="ag" id="ag6" style="left:15vw;top:650vh"><svg viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="10"/><circle class="f" cx="25" cy="34" r="3.5"/><circle class="f" cx="39" cy="34" r="3.5"/><path d="M32 18v-7"/><circle cx="32" cy="9" r="2.5"/><path d="M26 43h12"/></svg><b>Agente fatture</b><span>Emette le fatture e sollecita chi non paga.</span></div>
-  <div class="ag" id="ag4" style="left:52vw;top:650vh"><svg viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="10"/><circle class="f" cx="25" cy="34" r="3.5"/><circle class="f" cx="39" cy="34" r="3.5"/><path d="M32 18v-7"/><circle cx="32" cy="9" r="2.5"/><path d="M26 43h12"/></svg><b>Agente follow-up</b><span>Richiama chi non ha risposto al preventivo.</span></div>
-  <div class="ag" id="ag5" style="left:86vw;top:650vh"><svg viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="10"/><circle class="f" cx="25" cy="34" r="3.5"/><circle class="f" cx="39" cy="34" r="3.5"/><path d="M32 18v-7"/><circle cx="32" cy="9" r="2.5"/><path d="M26 43h12"/></svg><b>Agente report</b><span>Ogni lunedì ti manda i numeri della settimana.</span></div>
-  <div class="ag" id="ag7" style="left:50vw;top:748vh"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M21 33l8 8 15-17"/></svg><b>Lavoro chiuso</b><span>Cliente servito, pagato, archiviato.</span></div>
-  <p id="agP" style="top:792vh">Li costruisco su misura.<br>Lavorano mentre tu dormi.</p>
+  <div class="say" id="say1"><h3>Oggi un sito lo fa chiunque.</h3><p>Un template, un po’ di AI, un pomeriggio. E viene pure bello.</p></div>
+  <div class="say" id="say2"><h3>Ma bello non vuol dire clienti.</h3><p>Quasi tutti i siti ricevono visite. Pochissimi ricevono richieste: la gente guarda, scorre e se ne va.</p></div>
+  <div class="say" id="say3"><h3>Sito e landing page non sono la stessa cosa.</h3><p>Il sito racconta chi sei. La landing page ha un solo compito: far diventare cliente chi arriva.</p></div>
+  <div class="say" id="say4"><h3>Ogni sezione ha un lavoro.</h3><p>Scioglie un dubbio, poi porta al passo dopo: chiamare, prenotare, chiedere un preventivo.</p></div>
+  <div class="say" id="say5"><h3>Il risultato: clienti, non visite.</h3><p>Con il CRM vedi quanti contatti arrivano e quanti diventano incassi. Numeri veri, non sensazioni.</p></div>
+  <p id="agH" style="top:618vh">Gli agenti AI che costruisco per te</p>
+  <div class="ag" id="ag1" style="left:50vw;top:640vh"><svg viewBox="0 0 64 64"><rect x="14" y="20" width="36" height="30" rx="10"/><circle class="f" cx="26" cy="34" r="3.5"/><circle class="f" cx="38" cy="34" r="3.5"/><path d="M8 34a24 22 0 0 1 48 0"/><rect x="5" y="30" width="7" height="12" rx="3"/><rect x="52" y="30" width="7" height="12" rx="3"/><path d="M55 42c0 8-6 12-15 12h-4"/><path d="M27 43h10"/></svg><b>Segreteria AI</b><span>Risponde a chiamate e messaggi, fissa gli appuntamenti, smista le richieste.</span></div>
+  <div class="ag" id="ag2" style="left:24vw;top:745vh"><svg viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="10"/><circle class="f" cx="25" cy="34" r="3.5"/><circle class="f" cx="39" cy="34" r="3.5"/><path d="M32 18v-7"/><circle cx="32" cy="9" r="2.5"/><path d="M26 43h12"/></svg><b>Agente preventivi</b><span>Dalla richiesta prepara il preventivo e lo manda.</span></div>
+  <div class="ag" id="ag3" style="left:76vw;top:745vh"><svg viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="10"/><circle class="f" cx="25" cy="34" r="3.5"/><circle class="f" cx="39" cy="34" r="3.5"/><path d="M32 18v-7"/><circle cx="32" cy="9" r="2.5"/><path d="M26 43h12"/></svg><b>Agente CRM</b><span>Salva ogni contatto e ne segue lo stato.</span></div>
+  <div class="ag" id="ag6" style="left:15vw;top:850vh"><svg viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="10"/><circle class="f" cx="25" cy="34" r="3.5"/><circle class="f" cx="39" cy="34" r="3.5"/><path d="M32 18v-7"/><circle cx="32" cy="9" r="2.5"/><path d="M26 43h12"/></svg><b>Agente fatture</b><span>Emette le fatture e sollecita chi non paga.</span></div>
+  <div class="ag" id="ag4" style="left:52vw;top:850vh"><svg viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="10"/><circle class="f" cx="25" cy="34" r="3.5"/><circle class="f" cx="39" cy="34" r="3.5"/><path d="M32 18v-7"/><circle cx="32" cy="9" r="2.5"/><path d="M26 43h12"/></svg><b>Agente follow-up</b><span>Richiama chi non ha risposto al preventivo.</span></div>
+  <div class="ag" id="ag5" style="left:86vw;top:850vh"><svg viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="10"/><circle class="f" cx="25" cy="34" r="3.5"/><circle class="f" cx="39" cy="34" r="3.5"/><path d="M32 18v-7"/><circle cx="32" cy="9" r="2.5"/><path d="M26 43h12"/></svg><b>Agente report</b><span>Ogni lunedì ti manda i numeri della settimana.</span></div>
+  <div class="ag" id="ag7" style="left:50vw;top:948vh"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M21 33l8 8 15-17"/></svg><b>Lavoro chiuso</b><span>Cliente servito, pagato, archiviato.</span></div>
+  <p id="agP" style="top:992vh">Li costruisco su misura.<br>Lavorano mentre tu dormi.</p>
   </div>
 </section>
 
@@ -215,16 +217,16 @@ body.lap #fnav{display:flex}
 #hint2{position:absolute;left:0;right:0;bottom:5vh;text-align:center;font-size:16px;letter-spacing:.05em;opacity:0}
 .pan p{margin-top:18px;font-size:clamp(15px,1.2vw,19px);line-height:1.38;max-width:24em}
 .pan a{margin-top:22px;align-self:flex-start;font-weight:600;font-size:16px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
-.pan:hover,.pan:focus-within,.pan.on{background:#fff;color:#000;border-color:#fff}
+.pan:hover,.pan:focus-within,.pan.on,.pan.main{background:#fff;color:#000;border-color:#fff}
 @media (max-width:760px){#hint2{bottom:1.6vh}#panels{grid-template-columns:1fr 1fr;top:10vh;height:80vh;gap:2.4vw;left:2.4vw;right:2.4vw}}
 </style>
 <section id="svc" class="layer" aria-label="Servizi">
   <h2 id="svcT">Servizi</h2>
   <div id="panels">
-    <article class="pan"><h3>Siti web e landing page</h3><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" rx="4"/><path d="M2 16h116"/><circle class="f" cx="10" cy="9" r="2"/><circle class="f" cx="18" cy="9" r="2"/><rect class="f" x="12" y="28" width="52" height="8"/><path d="M12 46h40M12 54h30"/><rect x="76" y="28" width="32" height="40"/><rect class="f" x="12" y="66" width="24" height="9"/></svg><p>Siti di una o poche pagine, progettati e costruiti da zero, con testi, animazioni e SEO di base già a posto.</p><a href="#web-sites">Scopri di più</a></article>
-    <article class="pan"><h3>CRM e analisi dei lead</h3><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" rx="4"/><path d="M2 16h116"/><rect class="f" x="12" y="62" width="10" height="18"/><rect class="f" x="28" y="52" width="10" height="28"/><rect class="f" x="44" y="56" width="10" height="24"/><rect class="f" x="60" y="40" width="10" height="40"/><path d="M78 72 L88 60 L98 64 L110 34"/><circle class="f" cx="110" cy="34" r="3"/><path d="M12 28h30M12 36h20"/></svg><p>Rendo migliore il sito che hai già e ci collego un CRM: vedi da dove arrivano i contatti e quanti diventano clienti.</p><a href="#crm">Scopri di più</a></article>
-    <article class="pan"><h3>Gestionali su misura</h3><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="34" y="2" width="52" height="86" rx="8"/><path d="M52 9h16"/><rect x="42" y="18" width="36" height="14" rx="3"/><path d="M42 42h36M42 52h36M42 62h24"/><circle class="f" cx="46" cy="42" r="2"/><circle class="f" cx="46" cy="52" r="2"/><rect class="f" x="42" y="70" width="36" height="9" rx="3"/></svg><p>Uno strumento costruito sul tuo lavoro: rapportini, ordini, squadre, clienti. Si usa anche dal telefono.</p><a href="#gestionali">Scopri di più</a></article>
-    <article class="pan"><h3>Automazioni</h3><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="4" y="34" width="26" height="22" rx="4"/><rect x="47" y="10" width="26" height="22" rx="4"/><rect x="47" y="58" width="26" height="22" rx="4"/><rect class="f" x="90" y="34" width="26" height="22" rx="4"/><path d="M30 45 C40 45 38 21 47 21M30 45 C40 45 38 69 47 69M73 21 C82 21 80 45 90 45M73 69 C82 69 80 45 90 45"/></svg><p>Le attività che ripeti ogni giorno partono da sole: email, promemoria, preventivi, report.</p><a href="#automazioni">Scopri di più</a></article>
+    <article class="pan on main"><h3>Landing page che convertono</h3><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" rx="4"/><path d="M2 16h116"/><rect class="f" x="30" y="26" width="60" height="8"/><path d="M38 42h44"/><rect class="f" x="44" y="52" width="32" height="11" rx="5"/><path d="M60 70v10M55 75l5 5 5-5"/></svg><p>Il mio servizio principale. Una pagina, un obiettivo: trasformare chi arriva in una richiesta, una prenotazione, un cliente.</p><a href="#landing">Scopri di più</a></article>
+    <article class="pan"><h3>Siti web ed e-commerce</h3><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" rx="4"/><path d="M2 16h116"/><circle class="f" cx="10" cy="9" r="2"/><circle class="f" cx="18" cy="9" r="2"/><rect x="12" y="26" width="28" height="24"/><rect x="46" y="26" width="28" height="24"/><rect x="80" y="26" width="28" height="24"/><path d="M12 58h20M46 58h20M80 58h20"/><rect class="f" x="12" y="66" width="14" height="7"/><rect class="f" x="46" y="66" width="14" height="7"/><rect class="f" x="80" y="66" width="14" height="7"/></svg><p>Quando serve più di una pagina: il sito della tua attività o il negozio online, costruiti per vendere.</p><a href="#web-sites">Scopri di più</a></article>
+    <article class="pan"><h3>CRM e analisi dei lead</h3><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" rx="4"/><path d="M2 16h116"/><rect class="f" x="12" y="62" width="10" height="18"/><rect class="f" x="28" y="52" width="10" height="28"/><rect class="f" x="44" y="56" width="10" height="24"/><rect class="f" x="60" y="40" width="10" height="40"/><path d="M78 72 L88 60 L98 64 L110 34"/><circle class="f" cx="110" cy="34" r="3"/><path d="M12 28h30M12 36h20"/></svg><p>Ogni contatto in un posto solo: vedi da dove arriva, a che punto è e quanti diventano clienti davvero.</p><a href="#crm">Scopri di più</a></article>
+    <article class="pan"><h3>Gestionali, automazioni e agenti AI</h3><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="4" y="34" width="26" height="22" rx="4"/><rect x="47" y="10" width="26" height="22" rx="4"/><rect x="47" y="58" width="26" height="22" rx="4"/><rect class="f" x="90" y="34" width="26" height="22" rx="4"/><path d="M30 45 C40 45 38 21 47 21M30 45 C40 45 38 69 47 69M73 21 C82 21 80 45 90 45M73 69 C82 69 80 45 90 45"/></svg><p>Il lavoro che si ripete lo fanno gli strumenti: rapportini, preventivi, promemoria, risposte ai clienti.</p><a href="#automazioni">Scopri di più</a></article>
   </div>
   <p id="hint2">continua a scorrere</p>
 </section>
@@ -283,7 +285,7 @@ form{display:grid;gap:0}
     <form id="form" novalidate>
       <div class="row rise"><label for="f-name">Nome</label><input id="f-name" name="name" autocomplete="name" placeholder="Il tuo nome" required></div>
       <div class="row rise"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="tu@azienda.it" required></div>
-      <div class="row rise"><label for="f-kind">Mi serve</label><select id="f-kind" name="kind"><option>Un sito o una landing page</option><option>Un CRM per i miei contatti</option><option>Un gestionale</option><option>Delle automazioni</option></select></div>
+      <div class="row rise"><label for="f-kind">Mi serve</label><select id="f-kind" name="kind"><option>Una landing page</option><option>Un sito o un e-commerce</option><option>Un CRM per i miei contatti</option><option>Un gestionale o delle automazioni</option></select></div>
       <div class="row rise"><label for="f-msg">Progetto</label><textarea id="f-msg" name="message" rows="3" placeholder="Cosa costruiamo?"></textarea></div>
       <button class="send rise" type="button" id="sendB">Invia messaggio</button>
       <p id="sent" class="rise" role="status"></p>
@@ -324,7 +326,7 @@ const seg=(p,a,b)=>clamp((p-a)/(b-a));
 const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3),ei=t=>t*t*t;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* scroll map, in vh */
-const T={heroOut:[45,130],plateIn:[112,790],goo:[112,790],hint:[795,855],cyl:[855,950],gal:[900,1570],ball:[1500,2640],morph:[2620,2820],svcT:[2818,2820],svcP:[2900,3010],svcOut:[3130,3210],mani:[3200,3730],iris:[3710,3790],end:3845};T.HITQ=(T.ball[1]-T.ball[0])*.18;
+const T={heroOut:[45,130],plateIn:[112,790],goo:[112,790],hint:[795,855],cyl:[855,950],gal:[900,1570],ball:[1500,2974],morph:[2954,3154],svcT:[3152,3154],svcP:[3234,3344],svcOut:[3464,3544],mani:[3534,4064],iris:[4044,4124],end:4179};T.HITQ=(T.ball[1]-T.ball[0])*.13;
 let vw=innerWidth,vh=innerHeight,S=0,prevS=0,sv=0,p=0,now=0,last=0,steps=1;
 const track=$('#track'),bar=$('#bar');
 
@@ -506,13 +508,13 @@ function drawGal(){
 }
 
 /* ---------- ball + agents ---------- */
-const story=$('#story'),world=$('#world'),bc=$('#story canvas'),bx=bc.getContext('2d'),says=[$('#say1'),$('#say2'),$('#say3')];
+const story=$('#story'),world=$('#world'),bc=$('#story canvas'),bx=bc.getContext('2d'),says=[1,2,3,4,5].map(i=>$('#say'+i));
 const AGS=['ag1','ag2','ag3','ag6','ag4','ag5','ag7'].map(i=>$('#'+i)),agH=$('#agH'),agP=$('#agP');
-let dpr=1,PS=[],NA={},dust=[],lit=[false,false,false,false],agLit={},cam=0;
-const HIT=[.163,.31,.457,.54],FX=[.5,.4,.55],EYE=.4;
+let dpr=1,PS=[],NA={},dust=[],lit=[],agLit={},cam=0;
+const QA=q=>(q*1140+334)/1474,HIT=[186,353,521,688,855,950].map(v=>v/1474),FX=[.5,.4,.55,.45,.5],EYE=.4,NS=5;
 /* edges: from, to, start, end (in story progress) */
-const EDG=[['ag1','ag2',.58,.65],['ag1','ag3',.59,.66],['ag2','ag6',.67,.74],['ag3','ag4',.67,.74],['ag3','ag5',.68,.75],['ag2','ag4',.7,.76],['ag6','ag7',.77,.84],['ag4','ag7',.76,.83],['ag5','ag7',.78,.85]];
-const AT={ag1:HIT[3],ag2:.65,ag3:.66,ag6:.74,ag4:.76,ag5:.75,ag7:.85};
+const EDG=[['ag1','ag2',.58,.65],['ag1','ag3',.59,.66],['ag2','ag6',.67,.74],['ag3','ag4',.67,.74],['ag3','ag5',.68,.75],['ag2','ag4',.7,.76],['ag6','ag7',.77,.84],['ag4','ag7',.76,.83],['ag5','ag7',.78,.85]].map(([a,b,c,d])=>[a,b,QA(c),QA(d)]);
+const AT={ag1:HIT[NS],ag2:QA(.65),ag3:QA(.66),ag6:QA(.74),ag4:QA(.76),ag5:QA(.75),ag7:QA(.85)};
 function layoutStory(){dpr=Math.min(devicePixelRatio||1,1.5);bc.width=vw*dpr;bc.height=vh*dpr;
   const d=story.style.display;story.style.display='block';
   PS=says.map((el,i)=>({x:el.offsetLeft+el.offsetWidth*FX[i],y:el.offsetTop-13,l:el.offsetLeft,t:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight}));
@@ -523,13 +525,13 @@ const TG=()=>[...PS,{x:NA.ag1.x,y:NA.ag1.top}];
 function ballAt(q){
   const sx=vw<760?vw*.5:vw*.43,P=TG();
   if(q<HIT[0]){const u=q/HIT[0];return{x:lerp(sx,P[0].x,u*u),y:lerp(vh*.16,P[0].y,u*u*.55+u*.45)}}
-  for(let i=0;i<3;i++)if(q<HIT[i+1]){const u=(q-HIT[i])/(HIT[i+1]-HIT[i]),A=P[i],B=P[i+1];
+  for(let i=0;i<NS;i++)if(q<HIT[i+1]){const u=(q-HIT[i])/(HIT[i+1]-HIT[i]),A=P[i],B=P[i+1];
     return{x:lerp(A.x,B.x,u),y:lerp(A.y,B.y,u*u)-Math.sin(u*Math.PI)*vh*.2*(1-u*.55)}}
   /* bounce off the first agent and leave the frame */
-  const u=seg(q,HIT[3],HIT[3]+.05),A=P[3];return{x:A.x+u*vw*.62,y:A.y-Math.sin(u*Math.PI*.85)*vh*.28+u*u*vh*.5}
+  const u=seg(q,HIT[NS],HIT[NS]+.04),A=P[NS];return{x:A.x+u*vw*.62,y:A.y-Math.sin(u*Math.PI*.85)*vh*.28+u*u*vh*.5}
 }
 function camAt(q){const P=TG(),L2=NA.ag2.t,L3=NA.ag4.t,F=NA.ag7.t;
-  const K=[0,...HIT,.66,.76,.86,1],C=[0,P[0].y-vh*EYE,P[1].y-vh*EYE,P[2].y-vh*EYE,P[3].y-vh*.36,L2-vh*.42,L3-vh*.42,F-vh*.2,F-vh*.2];
+  const K=[0,...HIT,QA(.66),QA(.76),QA(.86),1],C=[0,...PS.map(v=>v.y-vh*EYE),P[NS].y-vh*.36,L2-vh*.42,L3-vh*.42,F-vh*.2,F-vh*.2];
   for(let i=0;i<K.length-1;i++)if(q<=K[i+1]){const u=(q-K[i])/(K[i+1]-K[i]);return lerp(C[i],C[i+1],i?eio(u):u*u)}return C[C.length-1]}
 function bez(A,B,k){const y1=A.bot,y2=B.top-10,my=(y1+y2)/2;const pt=t=>{const it=1-t;return[it*it*it*A.x+3*it*it*t*A.x+3*it*t*t*B.x+t*t*t*B.x,it*it*it*y1+3*it*it*t*my+3*it*t*t*my+t*t*t*y2]};
   const o=[];for(let i=0;i<=24;i++)o.push(pt(i/24*k));return o}
@@ -541,8 +543,8 @@ function drawStory(){
   world.style.transform=`translate3d(0,${-cam}px,0)`;
   says.forEach((el,i)=>{const w=q>HIT[i];if(w!==lit[i]){lit[i]=w;el.classList.toggle('lit',w);if(w&&!RM)puff(PS[i])}});
   AGS.forEach(el=>{const w=q>AT[el.id];if(w!==!!agLit[el.id]){agLit[el.id]=w;el.classList.toggle('lit',w);if(w&&el.id==='ag1'&&!RM)puff(NA.ag1)}});
-  agH.classList.toggle('lit',q>HIT[3]-.02);
-  const pk=seg(q,.85,.9);agP.style.opacity=pk;agP.style.transform=`translateY(${(1-eo(pk))*40}px)`;
+  agH.classList.toggle('lit',q>HIT[NS]-.015);
+  const pk=seg(q,QA(.85),QA(.9));agP.style.opacity=pk;agP.style.transform=`translateY(${(1-eo(pk))*40}px)`;
   bx.setTransform(dpr,0,0,dpr,0,-cam*dpr);bx.clearRect(0,cam,vw,vh);
   /* branches */
   bx.lineCap='round';bx.lineJoin='round';
@@ -552,7 +554,7 @@ function drawStory(){
     if(k<1){bx.shadowColor='#fff';bx.shadowBlur=14;bx.fillStyle='#fff';bx.beginPath();bx.arc(h[0],h[1],4,0,7);bx.fill();bx.shadowBlur=0}
     else if(!RM){/* data pulses running along finished branches */const F=bez(A,B,1);for(let j=0;j<2;j++){const u=((now/1700)+j*.5+a*7)%1,ix=u*24,i0=Math.floor(ix),fr=ix-i0,p0=F[i0],p1=F[Math.min(24,i0+1)];
       bx.fillStyle='rgba(255,255,255,.9)';bx.beginPath();bx.arc(lerp(p0[0],p1[0],fr),lerp(p0[1],p1[1],fr),2.2,0,7);bx.fill()}}}
-  const pos=ballAt(q),show=q>0&&q<HIT[3]+.05;
+  const pos=ballAt(q),show=q>0&&q<HIT[NS]+.04;
   if(show){
     const N=36,len=.045;bx.lineCap='round';bx.lineWidth=2.5;let a=pos;
     for(let i=1;i<=N;i++){const qq=q-len*i/N;if(qq<=0)break;const b=ballAt(qq);
@@ -781,18 +783,18 @@ $('#replay').addEventListener('click',()=>scrollTo(0,0));
 
 /* ---------- service pages (hash routes) ---------- */
 const PAGES={
- 'web-sites':{t:'Siti web e landing page',i:'Un sito che dice una cosa sola, in modo chiaro, e porta contatti. Progettato e costruito da zero, una pagina o poche, pronto per andare online.',
-  g:['Design fatto sul tuo marchio, niente modelli già pronti','Testi scritti insieme, con parole semplici','Animazioni e scroll dove servono','Veloce e leggibile anche dal telefono','SEO di base, pagine legali e messa online'],
-  s:['Mi dici a cosa serve il sito','Ti mando una prima schermata per decidere lo stile','Costruisco la pagina completa e la controlli nel browser','Correzioni, poi va online']},
- 'crm':{t:'CRM e analisi dei lead',i:'Prendo il sito che hai già, lo rendo più chiaro e più veloce, e ci collego un CRM. Ogni contatto finisce in un posto solo e vedi quanti diventano clienti davvero.',
-  g:['Miglioramento del sito esistente: testi, velocità, moduli','Ogni richiesta salvata con la sua provenienza','Stato di ogni contatto: nuovo, in trattativa, cliente','Tasso di conversione e valore dei preventivi aperti','Report del mese senza fogli Excel'],
-  s:['Guardo il tuo sito e da dove arrivano i contatti','Sistemo le pagine e i moduli che contano','Collego il CRM e importo i contatti che hai già','Ti mostro come leggere i numeri ogni settimana']},
- 'gestionali':{t:'Gestionali su misura',i:'Uno strumento costruito su come lavori tu, non il contrario. Rapportini, ordini, squadre e clienti in un posto solo, anche dal telefono in cantiere.',
-  g:['Schermate pensate per chi lo usa ogni giorno','Funziona da computer e da telefono','Rapportini e moduli che si compilano in pochi secondi','Riepiloghi automatici per l\'ufficio','Accessi diversi per ruolo'],
-  s:['Passo una giornata a capire il tuo lavoro','Disegno le schermate principali e le proviamo','Costruisco il gestionale un pezzo alla volta','Formazione al team e assistenza']},
- 'automazioni':{t:'Automazioni',i:'Le attività che ripeti ogni giorno partono da sole. Tu decidi le regole, il resto succede senza copiare e incollare.',
-  g:['Email e promemoria automatici ai clienti','Preventivi e documenti generati da un modulo','Dati che passano da un programma all\'altro','Avvisi quando succede qualcosa di importante','Report settimanali pronti il lunedì'],
-  s:['Elenchiamo i lavori che ripeti','Scegliamo da quale partire','Costruisco l\'automazione e la proviamo su casi veri','La lascio girare e la controllo per le prime settimane']}
+ 'landing':{t:'Landing page che convertono',i:'Un sito lo fa chiunque. Una pagina che trasforma le visite in clienti no. La landing page ha un solo obiettivo e ogni sezione lavora per quello: chiarire, convincere, far fare il passo.',
+  g:['Strategia prima del design: chi arriva, cosa cerca, cosa lo blocca','Testi che rispondono ai dubbi del tuo cliente, uno alla volta','Un solo invito all’azione, ripetuto nei punti giusti','Modulo o prenotazione collegati al CRM, così nessun contatto si perde','Misura dei risultati: visite, richieste, clienti'],
+  s:['Capiamo a chi parli e cosa deve fare chi arriva','Scrivo la struttura e i testi, sezione per sezione','Costruisco la pagina e la provi dal telefono','Va online, misuriamo e miglioriamo dove si perde gente']},
+ 'web-sites':{t:'Siti web ed e-commerce',i:'Quando una pagina non basta: il sito completo della tua attività o il negozio online. Stessa regola della landing: bello sì, ma costruito per portare richieste e vendite.',
+  g:['Design fatto sul tuo marchio, niente modelli già pronti','Schede prodotto, carrello e pagamenti per l’e-commerce','Veloce e comodo dal telefono','SEO di base, pagine legali e messa online','Collegamento al CRM per seguire ogni contatto'],
+  s:['Mi dici cosa vendi e a chi','Ti mando le prime schermate per decidere lo stile','Costruisco il sito e lo controlli nel browser','Correzioni, poi va online']},
+ 'crm':{t:'CRM e analisi dei lead',i:'Prendo il sito che hai già, lo rendo più chiaro e ci collego un CRM. Ogni contatto finisce in un posto solo e vedi quanti diventano clienti davvero.',
+  g:['Ogni richiesta salvata con la sua provenienza','Stato di ogni contatto: nuovo, in trattativa, cliente','Tasso di conversione e valore dei preventivi aperti','Promemoria per richiamare chi non ha risposto','Report del mese senza fogli Excel'],
+  s:['Guardo da dove arrivano oggi i tuoi contatti','Sistemo le pagine e i moduli che contano','Collego il CRM e importo i contatti che hai già','Ti mostro come leggere i numeri ogni settimana']},
+ 'automazioni':{t:'Gestionali, automazioni e agenti AI',i:'Gli strumenti costruiti su come lavori tu. Il gestionale tiene in ordine squadre, ordini e clienti; le automazioni e gli agenti AI fanno il lavoro che si ripete.',
+  g:['Gestionale su misura, anche dal telefono','Rapportini e preventivi che si compilano da soli','Segreteria AI che risponde e fissa appuntamenti','Promemoria e solleciti automatici ai clienti','Report settimanali pronti il lunedì'],
+  s:['Elenchiamo i lavori che ripeti','Scegliamo da quale partire','Costruisco lo strumento e lo proviamo su casi veri','Lo lascio girare e lo controllo nelle prime settimane']}
 };
 const page=$('#page');
 const BG=['#nav','#replay','#hero','#goo','#plateL','#gal','#story','#svc','#contact'].map($);let opener=null;
